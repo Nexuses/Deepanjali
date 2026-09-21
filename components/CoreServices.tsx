@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { Check } from 'lucide-react';
 
 const SHOWROOM_SRC =
-  'https://nexuses.s3.us-east-2.amazonaws.com/Showroom_1784611440459_gdr4.png';
+  'https://assets.nexuses.xyz/image__6__1__4__1789988942140_zyls.png';
 
 const services = [
   {
