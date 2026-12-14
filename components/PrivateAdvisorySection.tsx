@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, type ReactNode } from 'react';
+import { FormEvent, useState, type ReactNode } from 'react';
 import {
   Clock,
   Coins,
@@ -68,12 +68,63 @@ function Field({
 }
 
 export default function PrivateAdvisorySection() {
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>(
+    'idle',
+  );
+  const [errorMessage, setErrorMessage] = useState('');
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-  };
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const payload = {
+      fullLegalName: String(formData.get('fullLegalName') || '').trim(),
+      corporateTitle: String(formData.get('corporateTitle') || '').trim(),
+      entityName: String(formData.get('entityName') || '').trim(),
+      fieldOfOperation: String(formData.get('fieldOfOperation') || '').trim(),
+      monthlyVolume: String(formData.get('monthlyVolume') || '').trim(),
+      serviceInterest: String(formData.get('serviceInterest') || '').trim(),
+      preferredDate: String(formData.get('preferredDate') || '').trim(),
+      preferredTime: String(formData.get('preferredTime') || '').trim(),
+      email: String(formData.get('email') || '').trim(),
+      phone: String(formData.get('phone') || '').trim(),
+    };
+
+    setStatus('loading');
+    setErrorMessage('');
+
+    try {
+      const response = await fetch('/api/advisory', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      const result = (await response.json()) as {
+        ok?: boolean;
+        error?: string;
+      };
+
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || 'Unable to book your session.');
+      }
+
+      form.reset();
+      setStatus('success');
+    } catch (error) {
+      setStatus('error');
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : 'Unable to book your session right now.',
+      );
+    }
+  }
 
   return (
     <section
+      id="private-advisory"
       className="private-advisory"
       aria-labelledby="private-advisory-heading"
     >
@@ -135,6 +186,8 @@ export default function PrivateAdvisorySection() {
                   type="text"
                   placeholder="As per government ID"
                   autoComplete="name"
+                  required
+                  disabled={status === 'loading'}
                 />
               </Field>
               <Field label="Corporate Title" htmlFor="adv-title">
@@ -143,6 +196,8 @@ export default function PrivateAdvisorySection() {
                   name="corporateTitle"
                   type="text"
                   placeholder="e.g. Treasury Head / Director"
+                  required
+                  disabled={status === 'loading'}
                 />
               </Field>
             </div>
@@ -157,11 +212,19 @@ export default function PrivateAdvisorySection() {
                 type="text"
                 placeholder="Legal registered name"
                 autoComplete="organization"
+                required
+                disabled={status === 'loading'}
               />
             </Field>
 
             <Field label="Primary Field of Operation" htmlFor="adv-field">
-              <select id="adv-field" name="fieldOfOperation" defaultValue="">
+              <select
+                id="adv-field"
+                name="fieldOfOperation"
+                defaultValue=""
+                required
+                disabled={status === 'loading'}
+              >
                 <option value="" disabled>
                   Select your industry
                 </option>
@@ -175,7 +238,13 @@ export default function PrivateAdvisorySection() {
 
             <div className="private-advisory__row">
               <Field label="Projected Monthly Volume" htmlFor="adv-volume">
-                <select id="adv-volume" name="monthlyVolume" defaultValue="">
+                <select
+                  id="adv-volume"
+                  name="monthlyVolume"
+                  defaultValue=""
+                  required
+                  disabled={status === 'loading'}
+                >
                   <option value="" disabled>
                     Select volume
                   </option>
@@ -186,7 +255,13 @@ export default function PrivateAdvisorySection() {
                 </select>
               </Field>
               <Field label="Primary Service Interest" htmlFor="adv-service">
-                <select id="adv-service" name="serviceInterest" defaultValue="">
+                <select
+                  id="adv-service"
+                  name="serviceInterest"
+                  defaultValue=""
+                  required
+                  disabled={status === 'loading'}
+                >
                   <option value="" disabled>
                     Select service
                   </option>
@@ -204,10 +279,22 @@ export default function PrivateAdvisorySection() {
 
             <div className="private-advisory__row">
               <Field label="Preferred Date" htmlFor="adv-date">
-                <input id="adv-date" name="preferredDate" type="date" />
+                <input
+                  id="adv-date"
+                  name="preferredDate"
+                  type="date"
+                  required
+                  disabled={status === 'loading'}
+                />
               </Field>
               <Field label="Preferred Time" htmlFor="adv-time">
-                <select id="adv-time" name="preferredTime" defaultValue="">
+                <select
+                  id="adv-time"
+                  name="preferredTime"
+                  defaultValue=""
+                  required
+                  disabled={status === 'loading'}
+                >
                   <option value="" disabled>
                     Select time
                   </option>
@@ -228,6 +315,8 @@ export default function PrivateAdvisorySection() {
                   type="email"
                   placeholder="name@company.com"
                   autoComplete="email"
+                  required
+                  disabled={status === 'loading'}
                 />
               </Field>
               <Field label="Phone Number" htmlFor="adv-phone">
@@ -237,6 +326,8 @@ export default function PrivateAdvisorySection() {
                   type="tel"
                   placeholder={CONTACT.phoneDisplay}
                   autoComplete="tel"
+                  required
+                  disabled={status === 'loading'}
                 />
               </Field>
             </div>
@@ -250,8 +341,33 @@ export default function PrivateAdvisorySection() {
               </p>
             </div>
 
-            <button className="private-advisory__submit" type="submit">
-              Book Advisory Session →
+            {status === 'success' ? (
+              <p
+                className="private-advisory__feedback private-advisory__feedback--success"
+                role="status"
+              >
+                Request sent. Check your email for confirmation — our strategist
+                will follow up within 24 hours.
+              </p>
+            ) : null}
+
+            {status === 'error' ? (
+              <p
+                className="private-advisory__feedback private-advisory__feedback--error"
+                role="alert"
+              >
+                {errorMessage}
+              </p>
+            ) : null}
+
+            <button
+              className="private-advisory__submit"
+              type="submit"
+              disabled={status === 'loading'}
+            >
+              {status === 'loading'
+                ? 'Sending…'
+                : 'Book Advisory Session →'}
             </button>
           </form>
         </div>

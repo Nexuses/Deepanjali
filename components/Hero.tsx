@@ -57,10 +57,10 @@ export default function Hero() {
         </ul>
 
         <div className="hero__actions" role="group" aria-label="Get started">
-          <a className="hero__btn hero__btn--primary" href="#services">
+          <a className="hero__btn hero__btn--primary" href="/trade-now">
             Access Live Trading Desk
           </a>
-          <a className="hero__btn hero__btn--secondary" href="#contact">
+          <a className="hero__btn hero__btn--secondary" href="/contact">
             Open Corporate Account
           </a>
         </div>

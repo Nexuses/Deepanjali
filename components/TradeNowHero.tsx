@@ -124,7 +124,7 @@ export default function TradeNowHero() {
             </Link>
             <Link
               className="trade-now-hero__btn trade-now-hero__btn--secondary"
-              href="/contact"
+              href="#private-advisory"
             >
               Submit Trade Request
             </Link>

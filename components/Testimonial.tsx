@@ -21,10 +21,10 @@ export default function Testimonial() {
           </div>
 
           <div className="testimonial__actions">
-            <a className="testimonial__btn testimonial__btn--primary" href="#contact">
+            <a className="testimonial__btn testimonial__btn--primary" href="/contact">
               Book a Consultation <span aria-hidden="true">→</span>
             </a>
-            <a className="testimonial__btn testimonial__btn--secondary" href="#services">
+            <a className="testimonial__btn testimonial__btn--secondary" href="/trade-now">
               Access Live Trading Desk <span aria-hidden="true">→</span>
             </a>
           </div>

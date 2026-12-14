@@ -17,7 +17,7 @@ const channels = [
   {
     label: 'WhatsApp Business',
     primary: 'Instant Verification Desk',
-    primaryHref: null,
+    primaryHref: CONTACT.whatsappHref,
     text: 'Spot rate confirmations and document submissions via WhatsApp API',
     footer: {
       type: 'link' as const,
@@ -84,6 +84,9 @@ export default function TradeDeskChannelsSection() {
                 <a
                   className="trade-desk-channels__primary"
                   href={channel.primaryHref}
+                  {...(channel.primaryHref.startsWith('http')
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
                 >
                   {channel.primary}
                 </a>
@@ -103,6 +106,8 @@ export default function TradeDeskChannelsSection() {
                 <a
                   className="trade-desk-channels__action"
                   href={channel.footer.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   {channel.footer.value}
                 </a>

@@ -20,12 +20,15 @@ export default function BeginConversation() {
           </p>
 
           <div className="conversation__actions" role="group" aria-label="CTA">
-            <a className="conversation__btn conversation__btn--primary" href="#contact">
+            <a
+              className="conversation__btn conversation__btn--primary"
+              href="/contact"
+            >
               Connect to Desk
             </a>
             <a
               className="conversation__btn conversation__btn--secondary"
-              href="#contact"
+              href="/trade-now"
             >
               Book a Consultation
             </a>

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 const pillars = [
   {
@@ -6,6 +7,7 @@ const pillars = [
     description:
       'By leveraging deep global liquidity lines, we eliminate unnecessary intermediary markups entirely. Our clients transact on tight, institutional-grade buy/sell spreads tied directly to live global spot prices - the same spreads available to tier-one institutional desks, accessible to our counter parties regardless of transaction size.',
     link: 'Zero Premium Pricing',
+    href: '/trade-now',
     image:
       'https://nexuses.s3.us-east-2.amazonaws.com/bitcoin-trading-analysis-laptop_1_1784634157975_vgrl.png',
     imageAlt: 'Laptop showing trading analysis charts beside gold coins',
@@ -15,6 +17,7 @@ const pillars = [
     description:
       'From the moment raw materials enter our facilities to the final delivery of minted bullion, every gram is guarded by multi-layer physical security, stringent internal audits, and comprehensive risk insurance. Our clients carry no uninsured exposure at any stage of the transaction lifecycle.',
     link: 'End-to-End Coverage',
+    href: '/services',
     image:
       'https://nexuses.s3.us-east-2.amazonaws.com/image-2_1_1784634157975_9xgd.png',
     imageAlt: 'Gold bars on a dark reflective surface with soft lighting',
@@ -24,6 +27,7 @@ const pillars = [
     description:
       'We reject automated delay loops entirely. High-volume counterparties and institutional accounts are paired with an expert bullion dealer - a named professional who manages their order flow, margin positions, and settlement requirements. Seamless execution, no queues, no escalation chains.',
     link: 'Named Dealer Assignment',
+    href: '/contact',
     image:
       'https://nexuses.s3.us-east-2.amazonaws.com/young-business-owners-preparing-their-store_1_1784634157975_405d.png',
     imageAlt: 'Professionals collaborating at a dedicated relationship desk',
@@ -33,6 +37,7 @@ const pillars = [
     description:
       'Every asset entering or exiting our vault system carries official, independent assay documentation. We guarantee exact fineness metrics - 999.9 fine gold - across all commercial transactions. No estimations, no approximations, no unverified lots accepted into or released from our ecosystem.',
     link: '999.9 Guaranteed',
+    href: '/services',
     image:
       'https://nexuses.s3.us-east-2.amazonaws.com/aesthetic-wallpaper-with-gold-bars-high-angle_1_1784634157975_zznw.png',
     imageAlt: 'High-angle view of stacked certified gold bars',
@@ -81,10 +86,10 @@ export default function DipanjaliAdvantageSection() {
                 <p className="dipanjali-advantage__card-text">
                   {pillar.description}
                 </p>
-                <span className="dipanjali-advantage__link">
+                <Link className="dipanjali-advantage__link" href={pillar.href}>
                   {pillar.link}
                   <span aria-hidden="true"> →</span>
-                </span>
+                </Link>
               </div>
             </li>
           ))}

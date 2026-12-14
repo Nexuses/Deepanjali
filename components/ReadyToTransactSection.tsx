@@ -20,7 +20,7 @@ export default function ReadyToTransactSection() {
         <div className="ready-transact__actions" role="group" aria-label="CTA">
           <a
             className="conversation__btn conversation__btn--primary"
-            href="/contact"
+            href="/trade-now"
           >
             Connect to Desk
           </a>
