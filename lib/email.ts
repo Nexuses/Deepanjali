@@ -1,7 +1,9 @@
 import nodemailer from 'nodemailer';
 
+// PNG is required for email clients — WebP is poorly supported and often
+// looks pixelated after Gmail/Outlook image proxies re-encode it.
 const LOGO_URL =
-  'https://assets.nexuses.xyz/Group_9_1784545605607_fw51_1797256221059_qi34.webp';
+  'https://nexuses.s3.us-east-2.amazonaws.com/Group_9__1__1784610916350_h8av.png';
 
 const THEME = {
   gold: '#e3b859',
@@ -133,7 +135,13 @@ function emailShell(options: {
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:${THEME.white};border:1px solid rgba(10,9,8,0.08);">
             <tr>
               <td style="background:${THEME.ink};padding:28px 32px;text-align:center;border-bottom:3px solid ${THEME.gold};">
-                <img src="${LOGO_URL}" alt="Dipanjali Gold &amp; Trading" width="180" style="display:block;margin:0 auto;max-width:180px;height:auto;" />
+                <img
+                  src="${LOGO_URL}"
+                  alt="Dipanjali Gold &amp; Trading"
+                  width="220"
+                  border="0"
+                  style="display:block;margin:0 auto;width:220px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;"
+                />
               </td>
             </tr>
             <tr>
